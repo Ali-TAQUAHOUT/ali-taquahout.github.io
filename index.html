@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ali Taquahout portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of an AI and data engineering student. Thousands of points draw an eye that follows the cursor, then rearrange into a 3D shape for each of seven projects as the visitor scrolls. Black, bone and vermilion with wide lettering. Also called a developer portfolio, particle site or WebGL personal site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+:root{--bg:#0d0d0f;--ink:#f1f0ec;--dim:#a5a4a0;--line:#3b3b3e;--hot:#ff4b22}
+.lite{--bg:#e9e8e4;--ink:#111113;--dim:#595856;--line:#bdbbb5}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;transition:background-color .6s,color .6s}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+h1,h2{font-stretch:118%;font-weight:600;line-height:1;letter-spacing:-.035em}
+a{color:inherit}:focus-visible{outline:2px solid var(--hot);outline-offset:5px}
+#pts{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="pts" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;padding:4px max(3vw,18px);background:var(--bg);transition:background-color .6s}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}header a:hover{text-decoration:underline;text-underline-offset:6px}
+nav{display:flex;gap:clamp(18px,3vw,40px)}
+.hero{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(3vw,18px) clamp(20px,3.5vh,36px)}
+h1{font-size:clamp(42px,11.6vw,210px);white-space:nowrap;margin-left:-.04em}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:clamp(14px,2.5vh,26px);font-size:clamp(17px,1.5vw,21px)}
+.sub a{text-underline-offset:6px}
+</style>
+<header><a href="#top">Ali Taquahout</a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero" id="top" data-s="0">
+<h1>Ali Taquahout</h1>
+<div class="sub"><p>AI and data engineer in training. I teach machines to see, read and decide.</p><a href="#work">See the seven projects</a></div>
+</section>
+
+<style>
+#work{min-height:100svh;padding:88px max(3vw,18px) 48px;display:flex;flex-direction:column;justify-content:center}
+#work ul{width:min(47%,760px)}
+#work li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:clamp(10px,1.6vh,18px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,color .3s}
+#work b{font-size:clamp(23px,2.7vw,42px);font-weight:600;font-stretch:112%;letter-spacing:-.03em;line-height:1.1}
+#work span{color:var(--dim);font-size:15px}
+#work li a:hover,#work li a:focus-visible{padding-left:18px;color:var(--hot)}
+.p{min-height:125svh;display:flex;align-items:center;padding:88px max(3vw,18px)}
+.t{width:min(42%,540px)}
+.t h2{font-size:clamp(34px,4.6vw,68px);text-wrap:balance;margin-left:-.03em}
+.t>p{margin-top:22px;font-size:clamp(17px,1.4vw,20px);max-width:44ch}
+.t ol{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:26px;font-weight:600}
+.t li:not(:last-child)::after{content:"";display:inline-block;width:22px;height:2px;margin:0 10px;vertical-align:.28em;background:var(--hot)}
+.t dl{margin-top:28px;border-top:1px solid var(--line);font-size:15px}
+.t dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--dim)}
+.t>a{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}.t>a:hover{background:var(--hot);color:#111113}
+@media(max-width:820px){
+#work{justify-content:flex-end;padding:44svh 0 0}#work ul{width:100%;padding:8px max(3vw,18px) 32px;background:var(--bg);transition:background-color .6s}
+#work span{display:none}
+.p{min-height:120svh;align-items:flex-end;padding:50svh 0 0}.t{width:100%;padding:20px max(3vw,18px) 56px;background:var(--bg);transition:background-color .6s}}
+</style>
+<section id="work" data-s="3" aria-label="Projects"><ul id="list"></ul></section>
+<div id="projects"></div>
+
+<style>
+#about{background:var(--hot);color:#111113;padding:clamp(88px,11vw,170px) max(3vw,18px)}
+#about h2{font-size:clamp(36px,7.4vw,124px);max-width:11ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);margin-top:clamp(40px,6vw,96px)}
+.two>p{font-size:clamp(19px,1.9vw,27px);line-height:1.4;max-width:34ch}
+.two dl div{display:grid;grid-template-columns:minmax(96px,1fr) minmax(0,3fr);gap:16px;padding:14px 0;border-top:1px solid #111113}
+.two dt{color:inherit;font-weight:700}
+#contact{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(3vw,18px) 28px}
+#contact h2{font-size:clamp(42px,9.6vw,170px);margin-left:-.04em}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px;margin-top:28px}
+.end a:first-child{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;background:var(--hot);color:#111113;font-weight:700;text-decoration:none}.end a:first-child:hover{background:var(--ink)}
+.end a:last-child{text-underline-offset:6px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><h2>I build past the notebook</h2>
+<div class="two"><p>I'm in my fifth year at EMSI, specialising in AI and data. I work on the model, then on what makes it usable: the API, the interface, the tests and the automation around it.</p>
+<dl>
+<div><dt>Language</dt><dd>OCR, NLP, local LLMs, RAG</dd></div>
+<div><dt>Vision</dt><dd>Diffusion models, Retinex, GANs, graph neural networks</dd></div>
+<div><dt>Data</dt><dd>Python, PostgreSQL, Hadoop, Pig, Hive, HBase</dd></div>
+<div><dt>Product</dt><dd>FastAPI, Streamlit, n8n</dd></div>
+<div><dt>Quality</dt><dd>pytest, ruff, black, SonarQube, JMeter, MLflow, CI/CD</dd></div>
+</dl></div></section>
+<section id="contact" data-s="0"><h2>Let's talk</h2>
+<div class="end"><a href="https://github.com/Ali-TAQUAHOUT">Find me on GitHub</a><a href="#top">Back to the top</a></div></section>
+</main>
+
+<script>
+{
+const P=[
+['talentmatch','TalentMatch AI','CV screening','A recruiter opens the mailbox and the CVs are already sorted, with interview questions ready for each candidate. The language model runs locally, on an ordinary CPU.',['Mailbox','OCR','NLP','Local LLM and RAG','Questions'],'NLP course, team of three','n8n, OCR, RAG, local LLM','https://github.com/Ali-TAQUAHOUT/talentmatch-ai'],
+['nightvision','NightVision Gen','Image enhancement','Photos taken in the dark lose detail and fill with noise. Retinex separates the light from the scene, and diffusion models rebuild the image.',['Dark photo','Retinex','Diffusion','Clear image'],'Academic project','DDPM, DDIM, Retinex'],
+['structrecon','StructRecon-GNN','Medical imaging','Brain MRI reconstruction that pairs a generative adversarial network with a graph neural network.',['MRI input','GAN and GNN','Reconstruction'],'Academic project','GAN, GNN'],
+['anapec','ANAPEC e‑matching','Job matching','Connects candidates with the right job offers, and is built like production software: tested, measured under load and delivered automatically.',['Candidates','Matching','Job offers'],'Intelligent systems deployment, group','pytest, SonarQube, JMeter, MLflow, CI/CD'],
+['fraud','Fraud detection','Tabular learning','Finds the few fraudulent transactions hidden among the ordinary ones, using TabM, a deep learning model made for tables.',['Transactions','TabM','Alerts'],'Capstone with a friend, still improving','TabM'],
+['defi','DeFi Insight AI','Market analysis','Follows decentralised finance markets and on-chain data to surface trends, anomalies and risk. It also compares fixed rules with a predictive model.',['Market data','Rules and model','Signals','Dashboard'],'Course project, group','FastAPI, Streamlit, PostgreSQL, n8n'],
+['recrmi','RecRMI','Medical imaging','MRI reconstruction with a group of friends. I ran the training on Kaggle and repeated it with different seeds.',['Dataset','Training','Repeat with new seeds'],'Group project','Kaggle, Python','https://github.com/Kassim123-11/RecRMI']];
+const $=i=>document.getElementById(i);
+$('list').innerHTML=P.map((p,i)=>`<li><a href="#${p[0]}" data-h="${i+1}"><b>${p[1]}</b><span>${p[2]}</span></a></li>`).join('');
+$('projects').innerHTML=P.map((p,i)=>`<section class="p" id="${p[0]}" data-s="${i+1}" ${i%2?'':'data-l'}><div class="t"><h2>${p[1]}</h2><p>${p[3]}</p><ol aria-label="How it works">${p[4].map(x=>`<li>${x}</li>`).join('')}</ol><dl><div><dt>Context</dt><dd>${p[5]}</dd></div><div><dt>Built with</dt><dd>${p[6]}</dd></div></dl>${p[7]?`<a href="${p[7]}">View on GitHub</a>`:''}</div></section>`).join('');
+
+/* Shapes: each returns [x, y, z, accent] for one point. */
+let sd=9;const R=()=>(sd=sd*16807%2147483647)/2147483647,J=k=>(R()-.5)*k,mix=(a,b,t)=>a+(b-a)*t,{sin,cos,PI,abs,sqrt,exp,floor,hypot}=Math;
+const ball=(x,y,z,r,a)=>{const t=R()*2*PI,u=R()*2-1,s=sqrt(1-u*u);return[x+r*s*cos(t),y+r*u,z+r*s*sin(t),a]};
+const up=x=>.6*(1-x*x)**.85,lo=x=>-.4*(1-x*x)**.9;
+const eye=()=>{const k=R();
+ if(k<.5){for(;;){const a=floor(R()*110)/110*2*PI+J(.035),q=R(),r=.17+.25*q,x=r*cos(a),y=.07+r*sin(a);if(y<up(x)-.02&&(q<.95||R()<.8)&&R()<.35+abs(sin(a*17))*.7)return[x,y,.15,q<.24?1:0]}}
+ if(k<.58){const a=R()*2*PI,r=.42+J(.016);const y=.07+r*sin(a),x=r*cos(a);return[x,Math.min(y,up(x)-.01),.15,0]}
+ const x=(R()*2-1)*.999;
+ if(k<.72)return[x,up(x)+R()*R()*.05,0,0];if(k<.79)return[x,lo(x)-R()*R()*.025,0,0];
+ if(k<.84)return[x*1.06,up(x*.97)*1.12+.12+J(.012),-.05,0];
+ if(k<.96){const n=floor(R()*46)/45*1.86-.93,t=R(),l=.2+.09*sin(n*40);return[n+n*t*l*1.1,up(n)+t*l*(1-.35*abs(n))+t*t*.05,t*.09,0]}
+ const y=mix(lo(x),up(x),R());return hypot(x,y-.07)<.44?[x,up(x),0,0]:[x,y,0,0]};
+const cv=()=>{const s=floor(R()*3),z=.42-s*.42,ox=-.22+s*.22,oy=-.1+s*.12,k=R();let x,y,a=0;
+ if(k<.22){const t=R()*4;[x,y]=t<1?[t-.5,.7]:t<2?[t-1.5,-.7]:t<3?[-.5,(t-2.5)*1.4]:[.5,(t-3.5)*1.4]}
+ else if(k<.34){const q=R()*2*PI,r=.12*sqrt(R());x=-.3+r*cos(q);y=.48+r*sin(q);a=s?0:1}
+ else if(k<.42){x=-.1+R()*.46;y=.52+J(.035)}else{const n=floor(R()*9),w=[.8,.68,.76,.5,.8,.62,.72,.8,.4][n];x=-.4+R()*w;y=.22-n*.1+J(.026);a=!s&&(n==2||n==5)?1:0}
+ return[x+ox,y+oy,z,a]};
+const land=()=>{const k=R();if(k<.13)return ball(.5,.62,-.5,.21,1);
+ const x=R()*2.5-1.25,n=floor(R()*46),z=n/45*1.7-.85;
+ const h=.5*exp(-((x-.35)**2)*5-(z+.35)**2*4)+.34*exp(-((x+.55)**2)*7-(z+.2)**2*5)+.24*exp(-((x-.95)**2)*9-(z)**2*6)+.045*sin(x*9+z*4)+.03*sin(x*17-z*7);
+ const q=Math.max(0,(-x+.15)/1.4),e=q*q*1.5;return[x*.86+.12+J(e*.25),h-.38+J(e),z+J(e*.5),0]};
+const nodes=[];const surf=(d)=>{let[x,y,z]=d;const f=sin(9*x+3*sin(5*y+3*z))+.6*sin(8*y+4*sin(4*x));return{f,p:[x*1,(y<-.15?-.15+(y+.15)*.62:y)*.74+.1,z*.66+(z>0?.03:-.03)]}};
+const dir=()=>{const p=ball(0,0,0,1,0);return p};
+for(let t=0;nodes.length<26&&t<9000;t++){const d=dir();if(d[2]<.25)continue;const p=surf(d).p;if(nodes.every(q=>hypot(q[0]-p[0],q[1]-p[1])>.26))nodes.push(p)}
+const edge=[];nodes.forEach((a,i)=>nodes.map((b,j)=>[hypot(a[0]-b[0],a[1]-b[1]),j]).sort((m,n)=>m[0]-n[0]).slice(1,4).forEach(e=>edge.push([a,nodes[e[1]]])));
+const brain=()=>{const k=R();if(k<.07){const n=nodes[floor(R()*nodes.length)];return ball(n[0]*1.05,n[1]*1.05,n[2]*1.08,.028,1)}
+ if(k<.17){const[a,b]=edge[floor(R()*edge.length)],t=R(),l=1.06+.1*sin(t*PI);return[mix(a[0],b[0],t)*l,mix(a[1],b[1],t)*l,mix(a[2],b[2],t)*l,1]}
+ if(k<.26){const d=dir(),s=floor(d[1]*7)/7;return[.62+d[0]*.3,-.42+s*.19,d[2]*.32,0]}
+ if(k<.3){const a=R()*2*PI,t=R();return[.3+t*.12+.08*cos(a),-.4-t*.42,.08*sin(a),0]}
+ for(;;){const d=dir(),s=surf(d);if(abs(s.f)>.42||R()<.04){const g=abs(s.f)>.42?1:.95;return[s.p[0]*g,s.p[1]*g,s.p[2]*g,0]}}};
+const M=[2,0,4,1,6,3,5];
+const match=()=>{const n=floor(R()*7),y=.84-n*.28,a=n==1?1:0,k=R();if(k<.26)return ball(-.92,y,0,.085,a);
+ if(k<.5){const o=M.indexOf(n),b=[J(.17),J(.17),J(.17)],f=floor(R()*3);b[f]=R()<.5?.085:-.085;return[.92+b[0],y+b[1],b[2],o==1?1:0]}
+ const t=R(),e=t*t*(3-2*t),z=.55*sin(t*PI)*(n%2?1:-1);return[mix(-.8,.8,t),mix(y,.84-M[n]*.28,e)+J(a?.045:.014),z+J(a?.045:.014),a]};
+const odd=[[4,5],[11,3],[15,10],[7,13],[17,15]];
+const grid=()=>{const c=1.9/19;if(R()<.24){const i=floor(R()*5),o=odd[i],h=.45+.16*(i%3),x=-.95+o[0]*c,z=-.95+o[1]*c;return R()<.35?[x+J(.012),-.35+R()*h,z+J(.012),1]:ball(x,-.35+h,z,.07,1)}
+ const i=floor(R()*20),j=floor(R()*20);return[-.95+i*c+J(.055),-.35+(R()<.3?0:J(.03)),-.95+j*c+J(.055),0]};
+const defi=()=>{const n=floor(R()*13),x=R()*2-.94,z=n/12*1.5-.75,b=.2*sin(x*2.4+n*.5)+.1*sin(x*7+n*1.3)+.05*sin(x*19+n*2.1)+.03*sin(x*41+n)+x*.22;
+ const s=n==9?.75*exp(-((x-.25)**2)*260):0;const y=b+s-.05;return R()<.62?[x,y+J(.012),z,n==9?1:0]:[x,mix(y,-.6,R()**2.2),z,0]};
+const wave=()=>{const n=floor(sqrt(R())*30),r=.03+n/30*1.12,a=R()*2*PI,q=r*15;return[r*cos(a),(n?sin(q)/q:1)*.95-.18+J(.006),r*sin(a),r<.2?1:0]};
+const N=innerWidth<820?16000:34000,shapes=[eye,cv,land,brain,match,grid,defi,wave].map(f=>{const a=new Float32Array(N*4);for(let i=0;i<N;i++)a.set(f(),i*4);return a});
+const tilt=[0,.1,.2,.08,.1,.62,.34,.62],turn=[0,-.5,.12,.3,.3,.5,-.5,.2];
+const rand=new Float32Array(N);for(let i=0;i<N;i++)rand[i]=R();
+
+const c=$('pts'),g=c.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const secs=[...document.querySelectorAll('[data-s]')];let hover=0,to=0,m=1,lite=0;
+function pick(){const y=innerHeight/2;let s=secs[0];for(const e of secs)if(e.getBoundingClientRect().top<=y)s=e;document.body.classList.toggle('lite','l' in s.dataset);return s}
+$('list').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)hover=+a.dataset.h});
+$('list').addEventListener('focusin',e=>{hover=+e.target.dataset.h||0});
+$('list').addEventListener('pointerleave',()=>hover=0);$('list').addEventListener('focusout',()=>hover=0);
+if(!g){addEventListener('scroll',pick,{passive:true});pick()}
+else{
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o};
+const pr=g.createProgram();
+g.attachShader(pr,sh(g.VERTEX_SHADER,`precision highp float;
+attribute vec4 a,b;attribute float r;uniform float m,t,sz,un,ey,bl;uniform vec2 rot,res,off,look,mouse;varying vec2 v;
+void main(){float k=clamp(m*1.5-r*.5,0.,1.);k=k*k*(3.-2.*k);vec4 q=mix(a,b,k);vec3 p=q.xyz;
+p+=sin(p.yzx*4.+r*6.28+t)*.34*k*(1.-k);p+=sin(vec3(t*.9,t*.7,t*.8)+r*40.)*.0035;
+float ir=step(.14,p.z)*ey;p.xy+=look*(ir+.12*ey);p.y=mix(p.y,-.12+(p.y+.12)*bl,ey);
+float cx=cos(rot.x),sx=sin(rot.x),cy=cos(rot.y),sy=sin(rot.y);
+p=vec3(p.x*cy+p.z*sy,p.y,p.z*cy-p.x*sy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
+float w=3.4/(3.4-p.z);vec2 s=off+p.xy*w*un;
+vec2 d=s-mouse;float l=length(d);s+=d/max(l,1.)*exp(-l*l/(un*un*.035))*un*.09*(1.-ey);
+gl_Position=vec4(s/res*2.,0.,1.);gl_PointSize=sz*w*(.75+r*.6)*(1.+q.w*.35);
+v=vec2(q.w,mix(.2,1.,max(ey,smoothstep(-.7,.45,p.z))));}`));
+g.attachShader(pr,sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform float li;
+void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(mix(vec3(.95,.94,.92),vec3(.07),li),vec3(1.,.29,.13),step(.5,v.x));gl_FragColor=vec4(c,v.y*smoothstep(.5,.3,d));}`));
+g.linkProgram(pr);g.useProgram(pr);
+const U=n=>g.getUniformLocation(pr,n),u={};'m t sz un ey bl rot res off look mouse li'.split(' ').forEach(n=>u[n]=U(n));
+const buf=d=>{const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,d,g.DYNAMIC_DRAW);return b};
+const B=shapes.map(buf),rb=buf(rand);
+const cloud=new Float32Array(N*4);for(let i=0;i<N;i++)cloud.set(ball(0,0,0,.4+R()*2.2,0),i*4);
+let from=cloud.slice(),fb=buf(from);m=still?1:0;
+const at=(n,b,s)=>{const l=g.getAttribLocation(pr,n);g.bindBuffer(g.ARRAY_BUFFER,b);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,s,g.FLOAT,false,0,0)};
+at('r',rb,1);g.enable(g.BLEND);g.blendFuncSeparate(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA,g.ONE,g.ONE_MINUS_SRC_ALPHA);
+const go=n=>{if(n==to)return;const T=shapes[to];for(let i=0;i<N;i++){let k=Math.min(1,Math.max(0,m*1.5-rand[i]*.5));k=k*k*(3-2*k);for(let j=i*4;j<i*4+4;j++)from[j]+=(T[j]-from[j])*k}
+ g.bindBuffer(g.ARRAY_BUFFER,fb);g.bufferSubData(g.ARRAY_BUFFER,0,from);to=n;m=still?1:0};
+let mx=0,my=0,has=0,ey=1,v=null,old=0,lx=0,ly=0;const rot=[0,0];
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;has=e.pointerType=='mouse'?1:0},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>has=0);
+const draw=T=>{const t=T/1000,dt=Math.min(.05,t-old);old=t;
+ const D=Math.min(devicePixelRatio||1,2),W=innerWidth,H=c.clientHeight;if(c.width!=(W*D|0)||c.height!=(H*D|0)){c.width=W*D|0;c.height=H*D|0;g.viewport(0,0,c.width,c.height)}
+ const s=pick(),hero=s.dataset.s=='0',li=document.body.classList.contains('lite')?1:0;go(s.id=='work'&&hover?hover:+s.dataset.s);
+ m=Math.min(1,m+dt/1.5);const sm=W<=820,k=still||!v?1:1-exp(-dt*5);
+ const w=hero?[Math.min(W*(sm?.42:.36),H*.385),0,H*(sm?.14:.085)]:sm?[Math.min(W*.36,H*.21),0,H*.23]:[Math.min(W*.235,H*.41),W*.235,0];
+ v=v?v.map((x,i)=>x+(w[i]-x)*k):w;ey+=((to?0:1)-ey)*k;lite+=(li-lite)*k;
+ const nx=has?(mx/W-.5)*2:still?0:sin(t*.6)*.6,ny=has?(my/H-.4)*2:still?0:sin(t*.43)*.3;
+ lx+=(nx-lx)*k;ly+=(ny-ly)*k;
+ const ry=to?turn[to]+(still?0:sin(t*.35)*.28)+lx*.3:lx*.12,rx=to?tilt[to]+ly*.12:ly*.05;rot[0]+=(rx-rot[0])*k;rot[1]+=(ry-rot[1])*k;
+ const bt=t%5.2,bl=still?1:1-.94*exp(-((bt-4.6)**2)*160);
+ g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);at('a',fb,4);at('b',B[to],4);
+ g.uniform1f(u.m,m);g.uniform1f(u.t,still?0:t);g.uniform1f(u.sz,(sm?1.5:1.75)*D*Math.max(.85,v[0]/330));g.uniform1f(u.un,v[0]*D);g.uniform1f(u.ey,ey);g.uniform1f(u.bl,bl);g.uniform1f(u.li,lite);
+ g.uniform2f(u.rot,rot[0],rot[1]);g.uniform2f(u.res,c.width,c.height);g.uniform2f(u.off,v[1]*D,v[2]*D);g.uniform2f(u.look,lx*.17,-ly*.07);
+ g.uniform2f(u.mouse,has?(mx-W/2)*D:1e5,has?(H/2-my)*D:1e5);g.drawArrays(g.POINTS,0,N);requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+}
+}
+</script>
+</body>
+</html>
